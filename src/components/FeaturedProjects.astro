@@ -22,7 +22,7 @@ const mainProjects = [
     "JWT Auth",
     "PIL/Pillow"
   ],
-  github: "https://github.com/kuxall/budgetly",
+  github: "https://github.com/kuxall/budgetly_lga",
   metrics: {
     accuracy: "95%+",
     reduction: "80%",
@@ -55,7 +55,7 @@ const mainProjects = [
     "CsvHelper",
     "Bootstrap"
   ],
-  github: "https://github.com/kuxall/taskflow",
+  github: null, // private repo
   metrics: {
     accuracy: "100%",
     reduction: "90%",
@@ -117,7 +117,7 @@ const mainProjects = [
     "Excel Processing",
     "Model Persistence"
   ],
-  "github": "https://github.com/kuxall/Digital-Advertisement-Classification/",
+  "github": null, // private repo
   "metrics": {
     "deployment": "Interactive Streamlit dashboard for predictions"}
   }];
@@ -187,6 +187,7 @@ const mainProjects = [
 
             <!-- Actions -->
             <div class="flex gap-4 pt-6 border-t border-white/5">
+              {project.github && (
               <a 
                 href={project.github} 
                 target="_blank" 
@@ -198,9 +199,10 @@ const mainProjects = [
                 </svg>
                 Source Code
               </a>
+              )}
               <a 
                 href={`/blog/${project.blogSlug}`}
-                class="flex items-center justify-center gap-2 px-6 py-3 border border-white/10 text-gray-300 rounded-lg hover:border-green-500 hover:text-green-500 transition-all duration-300 font-medium text-sm"
+                class:list={[{ "flex-1": !project.github }, "flex items-center justify-center gap-2 px-6 py-3 border border-white/10 text-gray-300 rounded-lg hover:border-green-500 hover:text-green-500 transition-all duration-300 font-medium text-sm"]}
               >
                 <span>Case Study</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
