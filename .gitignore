@@ -21,3 +21,6 @@ sitemap*.xml
 robots.txt
 index.html
 favicon.svg
+
+# Hand-written static pages (not generated)
+!public/pythonist/index.html
